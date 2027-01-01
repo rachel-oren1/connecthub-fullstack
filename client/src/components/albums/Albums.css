@@ -1,0 +1,328 @@
+.albums-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    gap: 18px;
+    direction: ltr;
+}
+
+.albums-page > h2 {
+    margin: 0;
+    font-family: var(--pop-font);
+    font-size: 56px;
+    font-weight: 400;
+    color: #fff;
+    -webkit-text-stroke: 3px var(--pop-ink);
+    paint-order: stroke fill;
+    text-shadow: 5px 5px 0 var(--pop-ink);
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+
+/* ---------- חיפוש והוספת אלבום ---------- */
+
+.albums-controls,
+.add-album {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+.albums-controls label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--pop-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.albums-controls select,
+.albums-controls input,
+.add-album input {
+    height: 44px;
+    padding: 0 18px;
+    box-sizing: border-box;
+    color: var(--pop-ink);
+    background: #fff;
+    border: 4px solid var(--pop-ink);
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow 150ms ease;
+}
+
+.albums-controls input,
+.add-album input {
+    flex: 1;
+    min-width: 140px;
+    max-width: 340px;
+}
+
+.albums-controls input:focus,
+.albums-controls select:focus,
+.add-album input:focus {
+    box-shadow: var(--pop-shadow);
+}
+
+/* ---------- ה-select ---------- */
+
+/* גיבוי לדפדפנים בלי base-select: חץ ב-SVG */
+.albums-controls select {
+    min-width: 110px;
+    padding: 0 42px 0 18px;
+    font-weight: 700;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+/* בדפדפנים שתומכים: רשימה מעוצבת, בדיוק כמו ב-Posts וב-Todos */
+@supports (appearance: base-select) {
+    .albums-controls select,
+    .albums-controls select::picker(select) {
+        appearance: base-select;
+    }
+
+    .albums-controls select {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 18px;
+        background-image: none;
+        line-height: 1;
+    }
+
+    .albums-controls select::picker-icon {
+        content: "";
+        width: 7px;
+        height: 7px;
+        flex-shrink: 0;
+        margin: 0 2px 4px 0;
+        border-right: 3px solid var(--pop-ink);
+        border-bottom: 3px solid var(--pop-ink);
+        transform: rotate(45deg);
+        transition: transform 150ms ease;
+    }
+
+    .albums-controls select:open::picker-icon {
+        transform: rotate(225deg);
+        margin-bottom: 0;
+    }
+
+    .albums-controls select::picker(select) {
+        margin-top: 6px;
+        padding: 6px;
+        background: #fff;
+        border: 3px solid var(--pop-ink);
+        border-radius: 16px;
+        box-shadow: var(--pop-shadow);
+    }
+
+    .albums-controls select option {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 36px;
+        padding: 7px 14px;
+        color: var(--pop-ink);
+        background: transparent;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .albums-controls select option:hover {
+        background: var(--pop-yellow);
+    }
+
+    .albums-controls select option:checked {
+        background: var(--pop-cyan);
+    }
+
+    .albums-controls select option::checkmark {
+        display: none;
+    }
+}
+
+/* ---------- רשימת האלבומים ---------- */
+
+.albums-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    flex: 1 1 0;
+    gap: 24px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 12px 18px 30px 10px; /* מקום לצל ולסיבוב */
+    scrollbar-width: none;
+}
+
+/* ---------- כרטיס אלבום: צבע וזווית משלו, כמו הפוסטים ---------- */
+
+.album-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px;
+    background: #fff;
+    border: 4px solid var(--pop-ink);
+    border-radius: 26px 8px 26px 8px;
+    box-shadow: 7px 7px 0 var(--pop-ink);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.album-item:nth-child(6n + 1) { background: #ff9ec4; transform: rotate(-1.5deg); }
+.album-item:nth-child(6n + 2) { background: #7ee8fa; transform: rotate(1.2deg); }
+.album-item:nth-child(6n + 3) { background: #c5f26b; transform: rotate(-0.8deg); }
+.album-item:nth-child(6n + 4) { background: #ffb86b; transform: rotate(1.4deg); }
+.album-item:nth-child(6n + 5) { background: #c9b6ff; transform: rotate(-1.2deg); }
+.album-item:nth-child(6n + 6) { background: #fff;    transform: rotate(0.9deg); }
+
+.album-item:hover {
+    position: relative;
+    z-index: 2;
+    transform: rotate(0) scale(1.04);
+    box-shadow: 11px 11px 0 var(--pop-ink);
+}
+
+/* מספר האלבום: כדור שחור כמו ה-ID בפוסטים */
+.album-details span {
+    display: inline-block;
+    padding: 2px 10px;
+    color: #fff;
+    background: var(--pop-ink);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.album-details h3 {
+    margin: 12px 0 0;
+    color: var(--pop-ink);
+    font-family: var(--pop-font);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- כפתורים ---------- */
+
+.album-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 3px dashed var(--pop-ink);
+}
+
+.album-actions button {
+    padding: 8px 18px;
+    color: var(--pop-ink);
+    background: var(--pop-cyan);
+    border: 3px solid var(--pop-ink);
+    border-radius: 40px;
+    box-shadow: 3px 3px 0 var(--pop-ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+/* הכפתור האחרון (מחיקה) ורוד */
+.album-actions button:last-child:not(:first-child) {
+    background: #ff9ec4;
+}
+
+.album-actions button:hover {
+    background: var(--pop-yellow);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--pop-ink);
+}
+
+.album-actions button:last-child:not(:first-child):hover {
+    background: #ff7fb0;
+}
+
+/* כפתור הוספת אלבום: כמו Add Post */
+.add-album button {
+    padding: 11px 26px;
+    color: var(--pop-ink);
+    background: var(--pop-lime);
+    border: 4px solid var(--pop-ink);
+    border-radius: 40px 18px 40px 18px;
+    box-shadow: 5px 5px 0 var(--pop-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.add-album button:hover:not(:disabled) {
+    background: var(--pop-yellow);
+    transform: translate(-2px, -2px) rotate(-1deg);
+    box-shadow: 7px 7px 0 var(--pop-ink);
+}
+
+.add-album button:disabled {
+    color: #555;
+    background: #ddd;
+    border-color: #555;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ---------- הודעות ---------- */
+
+.albums-page > p {
+    margin: 0;
+    color: var(--pop-ink);
+    font-weight: 700;
+}
+
+.albums-page .error {
+    padding: 10px 16px;
+    color: var(--danger);
+    background: #fff;
+    border: 3px solid var(--pop-ink);
+    border-radius: 14px;
+}
+
+/* ---------- רספונסיבי ותנועה ---------- */
+
+@media (max-width: 600px) {
+    .albums-page > h2 {
+        font-size: 38px;
+    }
+
+    .albums-list {
+        grid-template-columns: 1fr;
+    }
+
+    .albums-controls input,
+    .add-album input {
+        max-width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .album-item,
+    .album-actions button,
+    .add-album button {
+        transition: none;
+    }
+}

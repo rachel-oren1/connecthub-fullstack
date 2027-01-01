@@ -1,0 +1,331 @@
+/* =====================================================
+   PHOTOS - Sticker Pop (גרסה "שקטה": התמונות הן הכוכבות)
+   כרטיסים לבנים ישרים, בלי צבעים וסיבובים,
+   כדי שהצבע היחיד שבולט יהיה זה של התמונות.
+   ===================================================== */
+
+.photos-page {
+    flex: 1;
+    min-height: 0;
+    padding: 30px;
+    color: var(--pop-ink);
+    /* משטח לבן שקוף מאחורי התמונות: פחות צהוב, יותר מקום לתמונות */
+    background: rgba(255, 255, 255, 0.82);
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.photos-page::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------- כותרת ---------- */
+
+.photos-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.photos-header h2 {
+    margin: 0 auto 0 0;
+    font-family: var(--pop-font);
+    font-size: 56px;
+    font-weight: 400;
+    color: var(--pop-pink);
+    -webkit-text-stroke: 3px var(--pop-ink);
+    paint-order: stroke fill;
+    text-shadow: 5px 5px 0 var(--pop-ink);
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+
+/* ---------- כפתורים ---------- */
+
+.photos-page button {
+    padding: 9px 20px;
+    color: var(--pop-ink);
+    background: var(--pop-cyan);
+    border: 3px solid var(--pop-ink);
+    border-radius: 40px;
+    box-shadow: 3px 3px 0 var(--pop-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.photos-page button:hover:not(:disabled) {
+    background: var(--pop-yellow);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--pop-ink);
+}
+
+.photos-page button:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pop-ink);
+}
+
+.photos-page button:disabled {
+    color: #555;
+    background: #ddd;
+    border-color: #555;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Add Photo: כמו Add Post */
+.photos-header button:last-child {
+    padding: 11px 26px;
+    background: var(--pop-lime);
+    border-width: 4px;
+    border-radius: 40px 18px 40px 18px;
+    box-shadow: 5px 5px 0 var(--pop-ink);
+}
+
+.photos-header button:last-child:hover:not(:disabled) {
+    background: var(--pop-yellow);
+    box-shadow: 7px 7px 0 var(--pop-ink);
+}
+
+/* ---------- רשת התמונות ---------- */
+
+.photos-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 תמונות בשורה */
+    gap: 28px;
+    margin: 24px 0;
+}
+
+/* ---------- תמונה בודדת ---------- */
+
+.photo-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    background: #fff;
+    border: 4px solid var(--pop-ink);
+    border-radius: 22px 8px 22px 8px;
+    box-shadow: 6px 6px 0 var(--pop-ink);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.photo-item:hover {
+    transform: translate(-2px, -4px);
+    box-shadow: 9px 10px 0 var(--pop-ink);
+}
+
+.photo-item img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #eee;
+    border: 3px solid var(--pop-ink);
+    border-radius: 12px;
+}
+
+/* מספר התמונה: כדור שחור קטן, לא מתחרה בתמונה */
+.photo-item span {
+    align-self: flex-start;
+    padding: 2px 10px;
+    color: #fff;
+    background: var(--pop-ink);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.photo-item h3 {
+    margin: 0;
+    color: var(--pop-ink);
+    font-family: var(--pop-font);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.photo-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+/* כפתורים קטנים בכרטיס, כדי שהתמונה תישאר במרכז */
+.photo-actions button {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 13px;
+    box-shadow: 2px 2px 0 var(--pop-ink);
+}
+
+.photo-actions button:first-child {
+    background: var(--pop-cyan);
+}
+
+.photo-actions button:last-child {
+    background: #ff9ec4;
+}
+
+.photo-actions button:last-child:hover:not(:disabled) {
+    background: #ff7fb0;
+}
+
+/* ---------- טפסי הוספה ועריכה ---------- */
+
+.add-photo-form,
+.edit-photo-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    background: #c9b6ff;
+    border: 4px solid var(--pop-ink);
+    border-radius: 22px 8px 22px 8px;
+}
+
+.add-photo-form {
+    margin-bottom: 24px;
+    box-shadow: 6px 6px 0 var(--pop-ink);
+}
+
+.photos-page input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    height: 46px;
+    padding: 0 18px;
+    color: var(--pop-ink);
+    background: #fff;
+    border: 3px solid var(--pop-ink);
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: box-shadow 150ms ease;
+}
+
+.photos-page input:focus {
+    box-shadow: var(--pop-shadow);
+}
+
+.edit-photo-form input {
+    flex-basis: 100%;
+}
+
+.edit-photo-form button {
+    flex: 1;
+}
+
+.add-photo-form button[type="submit"],
+.edit-photo-form button[type="submit"] {
+    background: var(--pop-lime);
+}
+
+/* ---------- Load more וסוף הרשימה ---------- */
+
+.photos-page .load-more {
+    display: block;
+    margin: 32px auto;
+    padding: 12px 34px;
+    background: var(--pop-lime);
+    border-width: 4px;
+    border-radius: 40px 18px 40px 18px;
+    box-shadow: 5px 5px 0 var(--pop-ink);
+    font-size: 16px;
+}
+
+.photos-end-message {
+    width: fit-content;
+    margin: 30px auto;
+    padding: 10px 24px;
+    color: var(--pop-ink);
+    background: #fff;
+    border: 3px solid var(--pop-ink);
+    border-radius: 40px;
+    box-shadow: var(--pop-shadow);
+    font-weight: 700;
+    text-align: center;
+}
+
+/* ---------- שגיאות ---------- */
+
+.photos-page .error {
+    padding: 10px 16px;
+    color: var(--danger);
+    background: #fff;
+    border: 3px solid var(--pop-ink);
+    border-radius: 14px;
+    font-weight: 700;
+}
+
+/* ---------- רספונסיבי ותנועה ---------- */
+
+@media (max-width: 900px) {
+    .photos-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .photos-page {
+        padding: 16px;
+    }
+
+    .photos-header h2 {
+        flex-basis: 100%;
+        font-size: 38px;
+    }
+
+    .photos-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .photo-item {
+        padding: 8px;
+    }
+
+    .photo-actions {
+        flex-direction: column;
+    }
+
+    .add-photo-form {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 380px) {
+    .photos-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-item,
+    .photos-page button,
+    .photos-page input {
+        transition: none;
+    }
+}
+/* מסגרת וצל עדינים יותר, כדי שהתמונה תבלוט */
+.photo-item {
+    border-width: 3px;
+    box-shadow: 4px 4px 0 var(--pop-ink);
+}
+
+.photo-item:hover {
+    box-shadow: 6px 7px 0 var(--pop-ink);
+}
+
+/* כפתורי Edit / Delete קטנים יותר */
+.photo-actions button {
+    padding: 4px 10px;
+    font-size: 12px;
+}
